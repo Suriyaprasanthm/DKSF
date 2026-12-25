@@ -1,0 +1,970 @@
+=== Kalam-SoC VP Shadow Verification (Suriya Prasanth M) ===
+=== Wrappers: rtl/core/week1_split/alu_adder.sv + ../dksf-week1/rtl/adder.sv ===
+===           rtl/core/week1/br_cmp.sv + ../dksf-week1/rtl/comparator.sv ===
+
+--- week1_arith.elf (shadow view) ---
+ 1 ok
+ 2 ok
+ 3 ok
+ 4 ok
+ 5 ok
+ 6 ok
+ 7 ok
+ 8 ok
+ 9 ok
+10 ok
+11 ok
+12 ok
+13 ok
+14 ok
+15 ok
+16 ok
+17 ok
+18 ok
+19 ok
+20 ok
+21 ok
+22 ok
+kalam-vp: PASS exit=0 preset=lt (loosely timed) cycles=1097 instret=1092 components: soc.cnt0=lt soc.cpu0=lt soc.decoder=lt soc.dmem=lt soc.gpio0=lt soc.imem=lt soc.simctl0=lt views: alu_adder=shadow br_cmp=shadow
+
+--- week1_arith.elf (rtl view) ---
+ 1 ok
+ 2 ok
+ 3 ok
+ 4 ok
+ 5 ok
+ 6 ok
+ 7 ok
+ 8 ok
+ 9 ok
+10 ok
+11 ok
+12 ok
+13 ok
+14 ok
+15 ok
+16 ok
+17 ok
+18 ok
+19 ok
+20 ok
+21 ok
+22 ok
+kalam-vp: PASS exit=0 preset=lt (loosely timed) cycles=1097 instret=1092 components: soc.cnt0=lt soc.cpu0=lt soc.decoder=lt soc.dmem=lt soc.gpio0=lt soc.imem=lt soc.simctl0=lt views: alu_adder=rtl br_cmp=rtl
+
+--- counters.elf (shadow view) ---
+C=000000000000000a
+I=000000000000000e
+kalam-vp: PASS exit=0 preset=lt (loosely timed) cycles=350 instret=345 components: soc.cnt0=lt soc.cpu0=lt soc.decoder=lt soc.dmem=lt soc.gpio0=lt soc.imem=lt soc.simctl0=lt views: alu_adder=shadow br_cmp=shadow
+
+--- ctest summary ---
+Test project /home/suriya/DKSF/igny-kalam-soc-vp-build
+        Start 438: vp_demo_board
+        Start 439: fw_demos
+        Start 369: rtl_alu_imm
+        Start  29: platform_build_hooks
+        Start 368: rtl_core_blocks
+        Start 406: rtl_wrapper_generator
+        Start  30: platform_ctest_inventory
+        Start  69: cpu_debug
+  1/445 Test  #69: cpu_debug ...............................................   Passed    0.72 sec
+        Start 445: core_blocks_acceptance_selftest
+  2/445 Test #368: rtl_core_blocks .........................................   Passed    0.78 sec
+        Start 374: ip_view_guard
+  3/445 Test #374: ip_view_guard ...........................................   Passed    0.50 sec
+        Start 413: rtl_wrapper_model_only
+  4/445 Test #445: core_blocks_acceptance_selftest .........................   Passed    0.62 sec
+        Start 410: rtl_wrapper_reversed
+  5/445 Test #413: rtl_wrapper_model_only ..................................   Passed    0.11 sec
+        Start 412: rtl_wrapper_typo
+  6/445 Test #410: rtl_wrapper_reversed ....................................   Passed    0.12 sec
+        Start 414: rtl_wrapper_late_view
+  7/445 Test #412: rtl_wrapper_typo ........................................   Passed    0.12 sec
+        Start 407: rtl_wrapper_default
+  8/445 Test #414: rtl_wrapper_late_view ...................................   Passed    0.11 sec
+        Start 408: rtl_wrapper_student
+  9/445 Test #407: rtl_wrapper_default .....................................   Passed    0.12 sec
+        Start 415: rtl_wrapper_wrong_expected
+ 10/445 Test #408: rtl_wrapper_student .....................................   Passed    0.10 sec
+        Start 411: rtl_wrapper_unknown
+ 11/445 Test #415: rtl_wrapper_wrong_expected ..............................   Passed    0.10 sec
+        Start 409: rtl_wrapper_mixed
+ 12/445 Test #411: rtl_wrapper_unknown .....................................   Passed    0.09 sec
+        Start  34: platform_ip_ut
+ 13/445 Test  #34: platform_ip_ut ..........................................   Passed    0.01 sec
+        Start  12: wrapper_latency
+ 14/445 Test  #12: wrapper_latency .........................................   Passed    0.01 sec
+        Start  97: platform_decoder_ut_unavailable
+ 15/445 Test #369: rtl_alu_imm .............................................   Passed    1.79 sec
+        Start  73: platform_simctl_ut_fail
+ 16/445 Test  #97: platform_decoder_ut_unavailable .........................   Passed    0.01 sec
+        Start  46: platform_ip_fault
+ 17/445 Test  #73: platform_simctl_ut_fail .................................   Passed    0.01 sec
+        Start  41: platform_ip_ut_reset
+ 18/445 Test  #46: platform_ip_fault .......................................   Passed    0.01 sec
+        Start  99: platform_debug_session_ut
+ 19/445 Test  #41: platform_ip_ut_reset ....................................   Passed    0.01 sec
+        Start  27: wrapper_raw_defaults_lt
+ 20/445 Test  #99: platform_debug_session_ut ...............................   Passed    0.01 sec
+        Start  48: platform_ip_lt_rearm
+ 21/445 Test  #27: wrapper_raw_defaults_lt .................................   Passed    0.01 sec
+        Start  71: platform_simctl_lt1
+ 22/445 Test #409: rtl_wrapper_mixed .......................................   Passed    0.10 sec
+        Start  28: wrapper_delayed_controls
+ 23/445 Test  #48: platform_ip_lt_rearm ....................................   Passed    0.01 sec
+        Start  75: platform_simctl_ut_alias
+ 24/445 Test  #71: platform_simctl_lt1 .....................................   Passed    0.01 sec
+        Start 216: platform_debug_session_blocks_ut_shadow_adder
+ 25/445 Test  #28: wrapper_delayed_controls ................................   Passed    0.01 sec
+        Start  86: platform_simctl_host_final_drain
+ 26/445 Test  #75: platform_simctl_ut_alias ................................   Passed    0.01 sec
+        Start  11: wrapper_missing_response
+ 27/445 Test #216: platform_debug_session_blocks_ut_shadow_adder ...........   Passed    0.01 sec
+        Start  19: wrapper_pause
+ 28/445 Test  #86: platform_simctl_host_final_drain ........................   Passed    0.01 sec
+        Start 100: platform_debug_session_lt
+ 29/445 Test  #11: wrapper_missing_response ................................   Passed    0.01 sec
+        Start  47: platform_ip_invalid_param
+ 30/445 Test  #19: wrapper_pause ...........................................   Passed    0.01 sec
+        Start 395: i2cm_views_test
+ 31/445 Test  #47: platform_ip_invalid_param ...............................   Passed    0.01 sec
+        Start  76: platform_simctl_lt16_alias
+ 32/445 Test #100: platform_debug_session_lt ...............................   Passed    0.01 sec
+        Start 434: rtl_ksb_counter_lt
+ 33/445 Test  #76: platform_simctl_lt16_alias ..............................   Passed    0.01 sec
+        Start  58: platform_memory_budget
+ 34/445 Test #434: rtl_ksb_counter_lt ......................................   Passed    0.01 sec
+        Start  10: wrapper_response_error
+ 35/445 Test #395: i2cm_views_test .........................................   Passed    0.03 sec
+ 36/445 Test  #58: platform_memory_budget ..................................   Passed    0.01 sec
+        Start 394: i2cm_core_engine_test
+        Start  49: platform_memory_ut
+ 37/445 Test  #10: wrapper_response_error ..................................   Passed    0.01 sec
+        Start  42: platform_ip_lt16_reset
+ 38/445 Test #394: i2cm_core_engine_test ...................................   Passed    0.01 sec
+        Start  92: platform_decoder_lt16_memory
+ 39/445 Test  #49: platform_memory_ut ......................................   Passed    0.01 sec
+        Start  70: platform_simctl_ut
+ 40/445 Test  #42: platform_ip_lt16_reset ..................................   Passed    0.02 sec
+        Start  23: wrapper_rung
+ 41/445 Test  #92: platform_decoder_lt16_memory ............................   Passed    0.01 sec
+        Start  94: platform_decoder_lt16_hold
+ 42/445 Test  #70: platform_simctl_ut ......................................   Passed    0.01 sec
+        Start  16: wrapper_input1
+ 43/445 Test  #23: wrapper_rung ............................................   Passed    0.01 sec
+        Start 212: platform_debug_session_blocks_ut_rtl
+ 44/445 Test  #94: platform_decoder_lt16_hold ..............................   Passed    0.01 sec
+        Start 392: spim_views_test
+ 45/445 Test  #16: wrapper_input1 ..........................................   Passed    0.01 sec
+        Start  77: platform_simctl_ut_hold
+ 46/445 Test #212: platform_debug_session_blocks_ut_rtl ....................   Passed    0.01 sec
+        Start  24: wrapper_typo
+ 47/445 Test #392: spim_views_test .........................................   Passed    0.01 sec
+        Start 393: spim_datasheet_test
+ 48/445 Test  #77: platform_simctl_ut_hold .................................   Passed    0.01 sec
+        Start 240: platform_debug_session_datapath_ut_shadow_alu_shift
+ 49/445 Test  #24: wrapper_typo ............................................   Passed    0.01 sec
+        Start  22: wrapper_zero_quantum
+ 50/445 Test #393: spim_datasheet_test .....................................   Passed    0.01 sec
+        Start 101: platform_debug_session_budget
+ 51/445 Test #240: platform_debug_session_datapath_ut_shadow_alu_shift .....   Passed    0.01 sec
+        Start  13: wrapper_wait
+ 52/445 Test  #22: wrapper_zero_quantum ....................................   Passed    0.01 sec
+        Start  52: platform_memory_ut_hold
+ 53/445 Test #101: platform_debug_session_budget ...........................   Passed    0.01 sec
+        Start  81: platform_simctl_ut_halt
+ 54/445 Test  #13: wrapper_wait ............................................   Passed    0.01 sec
+        Start 214: platform_debug_session_blocks_ut_rtl_adder
+ 55/445 Test  #52: platform_memory_ut_hold .................................   Passed    0.01 sec
+        Start 218: platform_debug_session_blocks_ut_missing
+ 56/445 Test  #81: platform_simctl_ut_halt .................................   Passed    0.01 sec
+        Start 404: i2c_regs_test
+ 57/445 Test #214: platform_debug_session_blocks_ut_rtl_adder ..............   Passed    0.01 sec
+        Start  38: platform_ip_ut_hold
+ 58/445 Test #218: platform_debug_session_blocks_ut_missing ................   Passed    0.01 sec
+        Start  50: platform_memory_lt1
+ 59/445 Test #404: i2c_regs_test ...........................................   Passed    0.01 sec
+        Start 215: platform_debug_session_blocks_ut_rtl_comparator
+ 60/445 Test  #38: platform_ip_ut_hold .....................................   Passed    0.01 sec
+        Start 225: platform_debug_session_datapath_ut_shadow_model
+ 61/445 Test  #50: platform_memory_lt1 .....................................   Passed    0.01 sec
+        Start  91: platform_decoder_ut_memory
+ 62/445 Test #215: platform_debug_session_blocks_ut_rtl_comparator .........   Passed    0.01 sec
+        Start  53: platform_memory_lt16_hold
+ 63/445 Test #225: platform_debug_session_datapath_ut_shadow_model .........   Passed    0.01 sec
+        Start  44: platform_ip_ut_stop_reset
+ 64/445 Test  #91: platform_decoder_ut_memory ..............................   Passed    0.01 sec
+ 65/445 Test  #53: platform_memory_lt16_hold ...............................   Passed    0.01 sec
+        Start 243: platform_debug_session_datapath_ut_shadow_imm_i
+        Start 357: platform_debug_session_halt_lt_ebreak
+ 66/445 Test  #44: platform_ip_ut_stop_reset ...............................   Passed    0.01 sec
+        Start 346: platform_debug_session_datapath_lt_shadow_imm_i
+ 67/445 Test #243: platform_debug_session_datapath_ut_shadow_imm_i .........   Passed    0.01 sec
+        Start 354: platform_debug_session_datapath_lt_rtl_imm_correct
+ 68/445 Test #357: platform_debug_session_halt_lt_ebreak ...................   Passed    0.01 sec
+        Start   6: wrapper_misaligned_lhu
+ 69/445 Test #346: platform_debug_session_datapath_lt_shadow_imm_i .........   Passed    0.01 sec
+        Start   1: wrapper_ut
+ 70/445 Test #354: platform_debug_session_datapath_lt_rtl_imm_correct ......   Passed    0.01 sec
+        Start  79: platform_simctl_ut_reset
+ 71/445 Test   #6: wrapper_misaligned_lhu ..................................   Passed    0.01 sec
+        Start  18: wrapper_hole
+ 72/445 Test   #1: wrapper_ut ..............................................   Passed    0.01 sec
+        Start  45: platform_ip_lt16_stop
+ 73/445 Test  #79: platform_simctl_ut_reset ................................   Passed    0.01 sec
+        Start 217: platform_debug_session_blocks_ut_shadow_comparator
+ 74/445 Test  #18: wrapper_hole ............................................   Passed    0.02 sec
+        Start 213: platform_debug_session_blocks_ut_shadow
+ 75/445 Test  #45: platform_ip_lt16_stop ...................................   Passed    0.01 sec
+        Start  57: platform_memory_missing
+ 76/445 Test #217: platform_debug_session_blocks_ut_shadow_comparator ......   Passed    0.01 sec
+        Start 341: platform_debug_session_datapath_lt_shadow_alu_add
+ 77/445 Test  #57: platform_memory_missing .................................   Passed    0.01 sec
+        Start  64: platform_memory_typed
+ 78/445 Test #213: platform_debug_session_blocks_ut_shadow .................   Passed    0.02 sec
+        Start 222: platform_debug_session_datapath_ut_rtl_model
+ 79/445 Test #341: platform_debug_session_datapath_lt_shadow_alu_add .......   Passed    0.01 sec
+        Start   2: wrapper_lt1
+ 80/445 Test  #64: platform_memory_typed ...................................   Passed    0.01 sec
+        Start 380: gpio_identity_variant_test
+ 81/445 Test #222: platform_debug_session_datapath_ut_rtl_model ............   Passed    0.01 sec
+        Start  25: wrapper_budget
+ 82/445 Test   #2: wrapper_lt1 .............................................   Passed    0.02 sec
+        Start  14: wrapper_reset
+ 83/445 Test #380: gpio_identity_variant_test ..............................   Passed    0.01 sec
+        Start 319: platform_debug_session_blocks_lt_shadow_adder
+ 84/445 Test  #14: wrapper_reset ...........................................   Passed    0.01 sec
+        Start 335: platform_debug_session_datapath_lt_rtl_alu_slt
+ 85/445 Test  #25: wrapper_budget ..........................................   Passed    0.02 sec
+        Start 236: platform_debug_session_datapath_ut_rtl_imm_u
+ 86/445 Test #319: platform_debug_session_blocks_lt_shadow_adder ...........   Passed    0.02 sec
+        Start 431: rtl_ksb_gpio_lt_reverse
+ 87/445 Test #335: platform_debug_session_datapath_lt_rtl_alu_slt ..........   Passed    0.01 sec
+ 88/445 Test #236: platform_debug_session_datapath_ut_rtl_imm_u ............   Passed    0.01 sec
+        Start 342: platform_debug_session_datapath_lt_shadow_alu_sub
+        Start 226: platform_debug_session_datapath_ut_shadow_rtl
+ 89/445 Test #431: rtl_ksb_gpio_lt_reverse .................................   Passed    0.01 sec
+        Start 104: platform_debug_session_sink_failure
+ 90/445 Test #226: platform_debug_session_datapath_ut_shadow_rtl ...........   Passed    0.01 sec
+        Start 241: platform_debug_session_datapath_ut_shadow_alu_logic
+ 91/445 Test #342: platform_debug_session_datapath_lt_shadow_alu_sub .......   Passed    0.02 sec
+        Start 364: platform_debug_session_halt_lt_target
+ 92/445 Test #104: platform_debug_session_sink_failure .....................   Passed    0.02 sec
+        Start 359: platform_debug_session_halt_lt_misaligned_load
+ 93/445 Test #241: platform_debug_session_datapath_ut_shadow_alu_logic .....   Passed    0.01 sec
+        Start  61: platform_memory_late_quantum
+ 94/445 Test #364: platform_debug_session_halt_lt_target ...................   Passed    0.03 sec
+        Start 219: platform_debug_session_datapath_ut_model_model
+ 95/445 Test #359: platform_debug_session_halt_lt_misaligned_load ..........   Passed    0.03 sec
+        Start 398: i2cs_views_test
+ 96/445 Test  #61: platform_memory_late_quantum ............................   Passed    0.03 sec
+        Start   3: wrapper_lt16
+ 97/445 Test #219: platform_debug_session_datapath_ut_model_model ..........   Passed    0.01 sec
+        Start 105: platform_debug_session_kernel_failure
+ 98/445 Test   #3: wrapper_lt16 ............................................   Passed    0.01 sec
+        Start  17: wrapper_input16
+ 99/445 Test #105: platform_debug_session_kernel_failure ...................   Passed    0.01 sec
+        Start  26: wrapper_raw_defaults_ut
+100/445 Test  #17: wrapper_input16 .........................................   Passed    0.01 sec
+        Start 227: platform_debug_session_datapath_ut_shadow_shadow
+101/445 Test  #26: wrapper_raw_defaults_ut .................................   Passed    0.01 sec
+        Start  54: platform_memory_ut_reset
+102/445 Test #227: platform_debug_session_datapath_ut_shadow_shadow ........   Passed    0.01 sec
+        Start 239: platform_debug_session_datapath_ut_shadow_alu_sub
+103/445 Test  #54: platform_memory_ut_reset ................................   Passed    0.01 sec
+        Start 323: platform_debug_session_datapath_lt_model_rtl
+104/445 Test #239: platform_debug_session_datapath_ut_shadow_alu_sub .......   Passed    0.01 sec
+        Start  65: platform_memory_status
+105/445 Test #323: platform_debug_session_datapath_lt_model_rtl ............   Passed    0.01 sec
+        Start  95: platform_decoder_ut_reset
+106/445 Test  #65: platform_memory_status ..................................   Passed    0.01 sec
+        Start 328: platform_debug_session_datapath_lt_shadow_model
+107/445 Test  #95: platform_decoder_ut_reset ...............................   Passed    0.02 sec
+        Start  35: platform_ip_ut_erased
+108/445 Test #328: platform_debug_session_datapath_lt_shadow_model .........   Passed    0.01 sec
+        Start 343: platform_debug_session_datapath_lt_shadow_alu_shift
+109/445 Test  #35: platform_ip_ut_erased ...................................   Passed    0.01 sec
+        Start  93: platform_decoder_ut_hold
+110/445 Test #343: platform_debug_session_datapath_lt_shadow_alu_shift .....   Passed    0.01 sec
+        Start 331: platform_debug_session_datapath_lt_rtl_alu_add
+111/445 Test  #93: platform_decoder_ut_hold ................................   Passed    0.01 sec
+        Start  62: platform_memory_short
+112/445 Test #331: platform_debug_session_datapath_lt_rtl_alu_add ..........   Passed    0.01 sec
+        Start 244: platform_debug_session_datapath_ut_shadow_imm_s
+113/445 Test  #62: platform_memory_short ...................................   Passed    0.01 sec
+        Start 224: platform_debug_session_datapath_ut_rtl_shadow
+114/445 Test #244: platform_debug_session_datapath_ut_shadow_imm_s .........   Passed    0.01 sec
+        Start 221: platform_debug_session_datapath_ut_model_shadow
+115/445 Test #224: platform_debug_session_datapath_ut_rtl_shadow ...........   Passed    0.01 sec
+        Start 103: platform_debug_session_quantum
+116/445 Test #221: platform_debug_session_datapath_ut_model_shadow .........   Passed    0.01 sec
+        Start 229: platform_debug_session_datapath_ut_rtl_alu_sub
+117/445 Test #103: platform_debug_session_quantum ..........................   Passed    0.01 sec
+        Start 242: platform_debug_session_datapath_ut_shadow_alu_slt
+118/445 Test #229: platform_debug_session_datapath_ut_rtl_alu_sub ..........   Passed    0.01 sec
+        Start 376: gpio_lt_test
+119/445 Test #242: platform_debug_session_datapath_ut_shadow_alu_slt .......   Passed    0.01 sec
+        Start 443: rsp_session
+120/445 Test #376: gpio_lt_test ............................................   Passed    0.01 sec
+        Start  51: platform_memory_lt16
+121/445 Test #443: rsp_session .............................................   Passed    0.00 sec
+        Start 338: platform_debug_session_datapath_lt_rtl_imm_b
+122/445 Test  #51: platform_memory_lt16 ....................................   Passed    0.01 sec
+        Start 234: platform_debug_session_datapath_ut_rtl_imm_s
+123/445 Test #338: platform_debug_session_datapath_lt_rtl_imm_b ............   Passed    0.01 sec
+        Start  43: platform_ip_ut_stop
+124/445 Test #234: platform_debug_session_datapath_ut_rtl_imm_s ............   Passed    0.01 sec
+        Start 365: platform_debug_session_halt_lt_budget_edge
+125/445 Test  #43: platform_ip_ut_stop .....................................   Passed    0.01 sec
+        Start 220: platform_debug_session_datapath_ut_model_rtl
+126/445 Test #365: platform_debug_session_halt_lt_budget_edge ..............   Passed    0.01 sec
+        Start 228: platform_debug_session_datapath_ut_rtl_alu_add
+127/445 Test #220: platform_debug_session_datapath_ut_model_rtl ............   Passed    0.01 sec
+        Start 437: rtl_ksb_counter_ut_reverse
+128/445 Test #228: platform_debug_session_datapath_ut_rtl_alu_add ..........   Passed    0.01 sec
+        Start   7: wrapper_fetch_error
+129/445 Test #437: rtl_ksb_counter_ut_reverse ..............................   Passed    0.02 sec
+        Start  98: platform_decoder_lt16_unavailable
+130/445 Test   #7: wrapper_fetch_error .....................................   Passed    0.01 sec
+        Start 316: platform_debug_session_blocks_lt_shadow
+131/445 Test  #98: platform_decoder_lt16_unavailable .......................   Passed    0.01 sec
+        Start 356: platform_debug_session_halt_lt_ecall
+132/445 Test #316: platform_debug_session_blocks_lt_shadow .................   Passed    0.01 sec
+        Start 325: platform_debug_session_datapath_lt_rtl_model
+133/445 Test #356: platform_debug_session_halt_lt_ecall ....................   Passed    0.01 sec
+        Start 252: platform_debug_session_datapath_ut_shadow_imm_correct
+134/445 Test #325: platform_debug_session_datapath_lt_rtl_model ............   Passed    0.01 sec
+        Start 253: platform_debug_session_halt_ut_ecall
+135/445 Test #252: platform_debug_session_datapath_ut_shadow_imm_correct ...   Passed    0.01 sec
+        Start  80: platform_simctl_lt16_reset
+136/445 Test #253: platform_debug_session_halt_ut_ecall ....................   Passed    0.01 sec
+        Start 237: platform_debug_session_datapath_ut_rtl_imm_j
+137/445 Test  #80: platform_simctl_lt16_reset ..............................   Passed    0.01 sec
+        Start 430: rtl_ksb_gpio_lt
+138/445 Test #237: platform_debug_session_datapath_ut_rtl_imm_j ............   Passed    0.01 sec
+        Start 314: platform_debug_session_blocks_lt_model
+139/445 Test #430: rtl_ksb_gpio_lt .........................................   Passed    0.01 sec
+        Start 432: rtl_ksb_gpio_ut
+140/445 Test #314: platform_debug_session_blocks_lt_model ..................   Passed    0.01 sec
+        Start  20: wrapper_unwind
+141/445 Test #432: rtl_ksb_gpio_ut .........................................   Passed    0.01 sec
+        Start 361: platform_debug_session_halt_lt_misaligned_target
+142/445 Test  #20: wrapper_unwind ..........................................   Passed    0.01 sec
+        Start 329: platform_debug_session_datapath_lt_shadow_rtl
+143/445 Test #361: platform_debug_session_halt_lt_misaligned_target ........   Passed    0.01 sec
+        Start 382: counters_views_test
+144/445 Test #329: platform_debug_session_datapath_lt_shadow_rtl ...........   Passed    0.01 sec
+        Start  87: platform_simctl_lt_cancel
+145/445 Test #382: counters_views_test .....................................   Passed    0.01 sec
+        Start 223: platform_debug_session_datapath_ut_rtl_rtl
+146/445 Test  #87: platform_simctl_lt_cancel ...............................   Passed    0.01 sec
+        Start 232: platform_debug_session_datapath_ut_rtl_alu_slt
+147/445 Test #223: platform_debug_session_datapath_ut_rtl_rtl ..............   Passed    0.01 sec
+        Start 247: platform_debug_session_datapath_ut_shadow_imm_j
+148/445 Test #232: platform_debug_session_datapath_ut_rtl_alu_slt ..........   Passed    0.01 sec
+        Start 235: platform_debug_session_datapath_ut_rtl_imm_b
+149/445 Test #247: platform_debug_session_datapath_ut_shadow_imm_j .........   Passed    0.01 sec
+        Start  36: platform_ip_lt1
+150/445 Test #235: platform_debug_session_datapath_ut_rtl_imm_b ............   Passed    0.01 sec
+        Start  40: platform_ip_lt16_hold
+151/445 Test  #36: platform_ip_lt1 .........................................   Passed    0.02 sec
+        Start  90: platform_decoder_lt16
+152/445 Test  #40: platform_ip_lt16_hold ...................................   Passed    0.01 sec
+        Start  55: platform_memory_lt16_reset
+153/445 Test  #90: platform_decoder_lt16 ...................................   Passed    0.01 sec
+        Start  72: platform_simctl_lt16
+154/445 Test  #55: platform_memory_lt16_reset ..............................   Passed    0.01 sec
+        Start 231: platform_debug_session_datapath_ut_rtl_alu_logic
+155/445 Test #231: platform_debug_session_datapath_ut_rtl_alu_logic ........   Passed    0.01 sec
+        Start 211: platform_debug_session_blocks_ut_model
+156/445 Test  #72: platform_simctl_lt16 ....................................   Passed    0.02 sec
+        Start 336: platform_debug_session_datapath_lt_rtl_imm_i
+157/445 Test #211: platform_debug_session_blocks_ut_model ..................   Passed    0.01 sec
+        Start 351: platform_debug_session_datapath_lt_alu
+158/445 Test #336: platform_debug_session_datapath_lt_rtl_imm_i ............   Passed    0.01 sec
+        Start  15: wrapper_hold
+159/445 Test #351: platform_debug_session_datapath_lt_alu ..................   Passed    0.01 sec
+        Start 255: platform_debug_session_halt_ut_illegal
+160/445 Test  #15: wrapper_hold ............................................   Passed    0.01 sec
+        Start 332: platform_debug_session_datapath_lt_rtl_alu_sub
+161/445 Test #255: platform_debug_session_halt_ut_illegal ..................   Passed    0.01 sec
+        Start 102: platform_debug_session_failure
+162/445 Test #332: platform_debug_session_datapath_lt_rtl_alu_sub ..........   Passed    0.01 sec
+        Start   8: wrapper_typed_error
+163/445 Test   #8: wrapper_typed_error .....................................   Passed    0.01 sec
+        Start 435: rtl_ksb_counter_lt_reverse
+164/445 Test #102: platform_debug_session_failure ..........................   Passed    0.02 sec
+        Start 254: platform_debug_session_halt_ut_ebreak
+165/445 Test #435: rtl_ksb_counter_lt_reverse ..............................   Passed    0.01 sec
+        Start 251: platform_debug_session_datapath_ut_rtl_imm_correct
+166/445 Test #254: platform_debug_session_halt_ut_ebreak ...................   Passed    0.01 sec
+        Start  88: platform_decoder_ut
+167/445 Test #251: platform_debug_session_datapath_ut_rtl_imm_correct ......   Passed    0.01 sec
+        Start  84: platform_simctl_lt16_budget
+168/445 Test  #88: platform_decoder_ut .....................................   Passed    0.01 sec
+        Start  78: platform_simctl_lt16_hold
+169/445 Test  #84: platform_simctl_lt16_budget .............................   Passed    0.01 sec
+        Start 339: platform_debug_session_datapath_lt_rtl_imm_u
+170/445 Test  #78: platform_simctl_lt16_hold ...............................   Passed    0.01 sec
+        Start 397: i2cs_core_engine_test
+171/445 Test #339: platform_debug_session_datapath_lt_rtl_imm_u ............   Passed    0.01 sec
+        Start   9: wrapper_undefined
+172/445 Test #397: i2cs_core_engine_test ...................................   Passed    0.01 sec
+        Start  37: platform_ip_lt16
+173/445 Test   #9: wrapper_undefined .......................................   Passed    0.01 sec
+        Start  21: wrapper_clock
+174/445 Test  #37: platform_ip_lt16 ........................................   Passed    0.01 sec
+        Start 420: rtl_ksb_halt
+175/445 Test  #21: wrapper_clock ...........................................   Passed    0.01 sec
+        Start 355: platform_debug_session_datapath_lt_shadow_imm_correct
+176/445 Test #420: rtl_ksb_halt ............................................   Passed    0.01 sec
+        Start 326: platform_debug_session_datapath_lt_rtl_rtl
+177/445 Test #355: platform_debug_session_datapath_lt_shadow_imm_correct ...   Passed    0.01 sec
+        Start 258: platform_debug_session_halt_ut_misaligned_target
+178/445 Test #326: platform_debug_session_datapath_lt_rtl_rtl ..............   Passed    0.01 sec
+        Start 250: platform_debug_session_datapath_ut_model_imm_correct
+179/445 Test #258: platform_debug_session_halt_ut_misaligned_target ........   Passed    0.01 sec
+        Start 436: rtl_ksb_counter_ut
+180/445 Test #250: platform_debug_session_datapath_ut_model_imm_correct ....   Passed    0.01 sec
+        Start  82: platform_simctl_lt16_halt
+181/445 Test #436: rtl_ksb_counter_ut ......................................   Passed    0.01 sec
+        Start 238: platform_debug_session_datapath_ut_shadow_alu_add
+182/445 Test  #82: platform_simctl_lt16_halt ...............................   Passed    0.01 sec
+        Start  63: platform_memory_wrong_window
+183/445 Test #238: platform_debug_session_datapath_ut_shadow_alu_add .......   Passed    0.01 sec
+        Start  39: platform_ip_lt1_hold
+184/445 Test  #63: platform_memory_wrong_window ............................   Passed    0.01 sec
+        Start 433: rtl_ksb_gpio_ut_reverse
+185/445 Test  #39: platform_ip_lt1_hold ....................................   Passed    0.01 sec
+        Start 344: platform_debug_session_datapath_lt_shadow_alu_logic
+186/445 Test #344: platform_debug_session_datapath_lt_shadow_alu_logic .....   Passed    0.01 sec
+        Start 419: rtl_ksb_hold
+187/445 Test #433: rtl_ksb_gpio_ut_reverse .................................   Passed    0.02 sec
+        Start  56: platform_memory_validation
+188/445 Test #419: rtl_ksb_hold ............................................   Passed    0.01 sec
+        Start 353: platform_debug_session_datapath_lt_model_imm_correct
+189/445 Test  #56: platform_memory_validation ..............................   Passed    0.01 sec
+        Start 245: platform_debug_session_datapath_ut_shadow_imm_b
+190/445 Test #353: platform_debug_session_datapath_lt_model_imm_correct ....   Passed    0.02 sec
+        Start  89: platform_decoder_lt1
+191/445 Test #245: platform_debug_session_datapath_ut_shadow_imm_b .........   Passed    0.01 sec
+        Start   4: wrapper_misaligned
+192/445 Test  #89: platform_decoder_lt1 ....................................   Passed    0.01 sec
+        Start 348: platform_debug_session_datapath_lt_shadow_imm_b
+193/445 Test   #4: wrapper_misaligned ......................................   Passed    0.02 sec
+        Start 337: platform_debug_session_datapath_lt_rtl_imm_s
+194/445 Test #348: platform_debug_session_datapath_lt_shadow_imm_b .........   Passed    0.02 sec
+        Start 260: platform_debug_session_halt_ut_endpoint
+195/445 Test #337: platform_debug_session_datapath_lt_rtl_imm_s ............   Passed    0.02 sec
+        Start  66: platform_memory_timed
+196/445 Test #260: platform_debug_session_halt_ut_endpoint .................   Passed    0.01 sec
+        Start 358: platform_debug_session_halt_lt_illegal
+197/445 Test  #66: platform_memory_timed ...................................   Passed    0.02 sec
+        Start 233: platform_debug_session_datapath_ut_rtl_imm_i
+198/445 Test #358: platform_debug_session_halt_lt_illegal ..................   Passed    0.01 sec
+        Start 363: platform_debug_session_halt_lt_endpoint
+199/445 Test #233: platform_debug_session_datapath_ut_rtl_imm_i ............   Passed    0.02 sec
+        Start 442: rsp_schema
+200/445 Test #442: rsp_schema ..............................................   Passed    0.01 sec
+        Start 318: platform_debug_session_blocks_lt_rtl_comparator
+201/445 Test #363: platform_debug_session_halt_lt_endpoint .................   Passed    0.02 sec
+        Start 403: spi_loopback_test
+202/445 Test #318: platform_debug_session_blocks_lt_rtl_comparator .........   Passed    0.02 sec
+        Start 324: platform_debug_session_datapath_lt_model_shadow
+203/445 Test #403: spi_loopback_test .......................................   Passed    0.02 sec
+        Start 330: platform_debug_session_datapath_lt_shadow_shadow
+204/445 Test #330: platform_debug_session_datapath_lt_shadow_shadow ........   Passed    0.01 sec
+        Start 262: platform_debug_session_halt_ut_budget_edge
+205/445 Test #324: platform_debug_session_datapath_lt_model_shadow .........   Passed    0.02 sec
+        Start 399: i2cs_datasheet_test
+206/445 Test #262: platform_debug_session_halt_ut_budget_edge ..............   Passed    0.01 sec
+        Start 378: gpio_datasheet_test
+207/445 Test #399: i2cs_datasheet_test .....................................   Passed    0.01 sec
+        Start 230: platform_debug_session_datapath_ut_rtl_alu_shift
+208/445 Test #378: gpio_datasheet_test .....................................   Passed    0.01 sec
+        Start 362: platform_debug_session_halt_lt_attach
+209/445 Test #230: platform_debug_session_datapath_ut_rtl_alu_shift ........   Passed    0.01 sec
+        Start 425: rtl_ksb_peek_refused
+210/445 Test #425: rtl_ksb_peek_refused ....................................   Passed    0.01 sec
+        Start 345: platform_debug_session_datapath_lt_shadow_alu_slt
+211/445 Test #362: platform_debug_session_halt_lt_attach ...................   Passed    0.02 sec
+        Start 322: platform_debug_session_datapath_lt_model_model
+212/445 Test #345: platform_debug_session_datapath_lt_shadow_alu_slt .......   Passed    0.01 sec
+        Start 333: platform_debug_session_datapath_lt_rtl_alu_shift
+213/445 Test #322: platform_debug_session_datapath_lt_model_model ..........   Passed    0.01 sec
+        Start 387: ksb_decoder_views_test
+214/445 Test #333: platform_debug_session_datapath_lt_rtl_alu_shift ........   Passed    0.01 sec
+        Start 340: platform_debug_session_datapath_lt_rtl_imm_j
+215/445 Test #387: ksb_decoder_views_test ..................................   Passed    0.02 sec
+        Start  85: platform_simctl_host_timing
+216/445 Test #340: platform_debug_session_datapath_lt_rtl_imm_j ............   Passed    0.01 sec
+        Start 249: platform_debug_session_datapath_ut_imm_gen
+217/445 Test  #85: platform_simctl_host_timing .............................   Passed    0.01 sec
+        Start 317: platform_debug_session_blocks_lt_rtl_adder
+218/445 Test #249: platform_debug_session_datapath_ut_imm_gen ..............   Passed    0.01 sec
+        Start 360: platform_debug_session_halt_lt_misaligned_store
+219/445 Test #317: platform_debug_session_blocks_lt_rtl_adder ..............   Passed    0.01 sec
+        Start 257: platform_debug_session_halt_ut_misaligned_store
+220/445 Test #360: platform_debug_session_halt_lt_misaligned_store .........   Passed    0.02 sec
+        Start 352: platform_debug_session_datapath_lt_imm_gen
+221/445 Test #257: platform_debug_session_halt_ut_misaligned_store .........   Passed    0.02 sec
+        Start 320: platform_debug_session_blocks_lt_shadow_comparator
+222/445 Test #352: platform_debug_session_datapath_lt_imm_gen ..............   Passed    0.01 sec
+        Start  83: platform_simctl_ut_budget
+223/445 Test  #83: platform_simctl_ut_budget ...............................   Passed    0.01 sec
+        Start 427: rtl_ksb_control_mismatch
+224/445 Test #320: platform_debug_session_blocks_lt_shadow_comparator ......   Passed    0.02 sec
+        Start 423: rtl_ksb_changed
+225/445 Test #423: rtl_ksb_changed .........................................   Passed    0.01 sec
+        Start 421: rtl_ksb_partial
+226/445 Test #427: rtl_ksb_control_mismatch ................................   Passed    0.02 sec
+        Start  59: platform_memory_param_mismatch
+227/445 Test  #59: platform_memory_param_mismatch ..........................   Passed    0.01 sec
+        Start  67: platform_memory_imem_mismatch
+228/445 Test #421: rtl_ksb_partial .........................................   Passed    0.02 sec
+        Start 347: platform_debug_session_datapath_lt_shadow_imm_s
+229/445 Test  #67: platform_memory_imem_mismatch ...........................   Passed    0.01 sec
+        Start 246: platform_debug_session_datapath_ut_shadow_imm_u
+230/445 Test #347: platform_debug_session_datapath_lt_shadow_imm_s .........   Passed    0.01 sec
+        Start  74: platform_simctl_lt16_fail
+231/445 Test #246: platform_debug_session_datapath_ut_shadow_imm_u .........   Passed    0.02 sec
+        Start 248: platform_debug_session_datapath_ut_alu
+232/445 Test  #74: platform_simctl_lt16_fail ...............................   Passed    0.02 sec
+        Start 349: platform_debug_session_datapath_lt_shadow_imm_u
+233/445 Test #248: platform_debug_session_datapath_ut_alu ..................   Passed    0.01 sec
+        Start 334: platform_debug_session_datapath_lt_rtl_alu_logic
+234/445 Test #349: platform_debug_session_datapath_lt_shadow_imm_u .........   Passed    0.01 sec
+        Start 389: simctl_views_test
+235/445 Test #334: platform_debug_session_datapath_lt_rtl_alu_logic ........   Passed    0.01 sec
+        Start 327: platform_debug_session_datapath_lt_rtl_shadow
+236/445 Test #389: simctl_views_test .......................................   Passed    0.01 sec
+        Start 315: platform_debug_session_blocks_lt_rtl
+237/445 Test #327: platform_debug_session_datapath_lt_rtl_shadow ...........   Passed    0.01 sec
+        Start 385: memory_views_test
+238/445 Test #315: platform_debug_session_blocks_lt_rtl ....................   Passed    0.01 sec
+        Start 417: rtl_ksb_both
+239/445 Test #385: memory_views_test .......................................   Passed    0.01 sec
+        Start 429: rtl_ksb_phase
+240/445 Test #417: rtl_ksb_both ............................................   Passed    0.01 sec
+        Start 372: ip_bus_helper_test
+241/445 Test #429: rtl_ksb_phase ...........................................   Passed    0.02 sec
+        Start 441: rsp_frame
+242/445 Test #372: ip_bus_helper_test ......................................   Passed    0.01 sec
+        Start  96: platform_decoder_lt16_reset
+243/445 Test #441: rsp_frame ...............................................   Passed    0.00 sec
+        Start 383: counters_datasheet_test
+244/445 Test  #96: platform_decoder_lt16_reset .............................   Passed    0.01 sec
+        Start 379: gpio_identity_default_test
+245/445 Test #383: counters_datasheet_test .................................   Passed    0.01 sec
+        Start 396: i2cm_datasheet_test
+246/445 Test #379: gpio_identity_default_test ..............................   Passed    0.01 sec
+        Start 350: platform_debug_session_datapath_lt_shadow_imm_j
+247/445 Test #396: i2cm_datasheet_test .....................................   Passed    0.01 sec
+        Start  60: platform_memory_late_profile
+248/445 Test #350: platform_debug_session_datapath_lt_shadow_imm_j .........   Passed    0.01 sec
+        Start 416: rtl_ksb_write
+249/445 Test  #60: platform_memory_late_profile ............................   Passed    0.01 sec
+        Start  68: platform_memory_late_clock
+250/445 Test #416: rtl_ksb_write ...........................................   Passed    0.01 sec
+        Start 261: platform_debug_session_halt_ut_target
+251/445 Test  #68: platform_memory_late_clock ..............................   Passed    0.01 sec
+        Start 428: rtl_ksb_unpublished
+252/445 Test #261: platform_debug_session_halt_ut_target ...................   Passed    0.02 sec
+253/445 Test #428: rtl_ksb_unpublished .....................................   Passed    0.01 sec
+        Start 377: gpio_ut_params_test
+        Start 424: rtl_ksb_peek_mismatch
+254/445 Test #377: gpio_ut_params_test .....................................   Passed    0.01 sec
+        Start   5: wrapper_misaligned_lh
+255/445 Test #424: rtl_ksb_peek_mismatch ...................................   Passed    0.01 sec
+        Start 321: platform_debug_session_blocks_lt_missing
+256/445 Test   #5: wrapper_misaligned_lh ...................................   Passed    0.01 sec
+        Start 256: platform_debug_session_halt_ut_misaligned_load
+257/445 Test #321: platform_debug_session_blocks_lt_missing ................   Passed    0.02 sec
+        Start 384: memory_core_engine_test
+258/445 Test #256: platform_debug_session_halt_ut_misaligned_load ..........   Passed    0.01 sec
+        Start 375: gpio_core_engine_test
+259/445 Test #384: memory_core_engine_test .................................   Passed    0.01 sec
+        Start 381: counters_core_engine_test
+260/445 Test #375: gpio_core_engine_test ...................................   Passed    0.01 sec
+        Start 259: platform_debug_session_halt_ut_attach
+261/445 Test #381: counters_core_engine_test ...............................   Passed    0.03 sec
+        Start 390: simctl_datasheet_test
+262/445 Test #259: platform_debug_session_halt_ut_attach ...................   Passed    0.02 sec
+        Start 426: rtl_ksb_peek_throw
+263/445 Test #390: simctl_datasheet_test ...................................   Passed    0.01 sec
+        Start 418: rtl_ksb_reset
+264/445 Test #426: rtl_ksb_peek_throw ......................................   Passed    0.01 sec
+        Start 388: simctl_core_engine_test
+265/445 Test #418: rtl_ksb_reset ...........................................   Passed    0.01 sec
+        Start 444: rsp_transport
+266/445 Test #388: simctl_core_engine_test .................................   Passed    0.01 sec
+        Start 391: spim_core_engine_test
+267/445 Test #444: rsp_transport ...........................................   Passed    0.01 sec
+        Start 386: ksb_decoder_core_engine_test
+268/445 Test #391: spim_core_engine_test ...................................   Passed    0.01 sec
+        Start 422: rtl_ksb_unaligned
+269/445 Test #386: ksb_decoder_core_engine_test ............................   Passed    0.01 sec
+        Start  31: host_paths
+270/445 Test #422: rtl_ksb_unaligned .......................................   Passed    0.01 sec
+        Start  32: host_paths_self_test
+271/445 Test  #32: host_paths_self_test ....................................   Passed    0.43 sec
+        Start  33: spec_generated_current
+272/445 Test  #31: host_paths ..............................................   Passed    0.47 sec
+        Start 106: cpu_pc_decode_lui
+273/445 Test #106: cpu_pc_decode_lui .......................................   Passed    0.01 sec
+        Start 107: cpu_pc_decode_auipc
+274/445 Test #107: cpu_pc_decode_auipc .....................................   Passed    0.01 sec
+        Start 108: cpu_pc_decode_jal
+275/445 Test #108: cpu_pc_decode_jal .......................................   Passed    0.01 sec
+        Start 109: cpu_pc_decode_jalr
+276/445 Test #109: cpu_pc_decode_jalr ......................................   Passed    0.01 sec
+        Start 110: cpu_pc_decode_fence
+277/445 Test #110: cpu_pc_decode_fence .....................................   Passed    0.01 sec
+        Start 111: cpu_pc_decode_ecall
+278/445 Test #111: cpu_pc_decode_ecall .....................................   Passed    0.02 sec
+        Start 112: cpu_pc_decode_ebreak
+279/445 Test #112: cpu_pc_decode_ebreak ....................................   Passed    0.01 sec
+        Start 113: cpu_pc_decode_branch0
+280/445 Test #113: cpu_pc_decode_branch0 ...................................   Passed    0.01 sec
+        Start 114: cpu_pc_decode_branch1
+281/445 Test #114: cpu_pc_decode_branch1 ...................................   Passed    0.01 sec
+        Start 115: cpu_pc_decode_branch4
+282/445 Test #115: cpu_pc_decode_branch4 ...................................   Passed    0.01 sec
+        Start 116: cpu_pc_decode_branch5
+283/445 Test #116: cpu_pc_decode_branch5 ...................................   Passed    0.01 sec
+        Start 117: cpu_pc_decode_branch6
+284/445 Test  #33: spec_generated_current ..................................   Passed    0.19 sec
+        Start 118: cpu_pc_decode_branch7
+285/445 Test #117: cpu_pc_decode_branch6 ...................................   Passed    0.01 sec
+        Start 119: cpu_pc_decode_load0
+286/445 Test #118: cpu_pc_decode_branch7 ...................................   Passed    0.01 sec
+        Start 120: cpu_pc_decode_load1
+287/445 Test #119: cpu_pc_decode_load0 .....................................   Passed    0.01 sec
+        Start 121: cpu_pc_decode_load2
+288/445 Test #120: cpu_pc_decode_load1 .....................................   Passed    0.01 sec
+        Start 122: cpu_pc_decode_load4
+289/445 Test #121: cpu_pc_decode_load2 .....................................   Passed    0.02 sec
+        Start 123: cpu_pc_decode_load5
+290/445 Test #122: cpu_pc_decode_load4 .....................................   Passed    0.01 sec
+        Start 124: cpu_pc_decode_store0
+291/445 Test #123: cpu_pc_decode_load5 .....................................   Passed    0.01 sec
+        Start 125: cpu_pc_decode_store1
+292/445 Test #124: cpu_pc_decode_store0 ....................................   Passed    0.01 sec
+        Start 126: cpu_pc_decode_store2
+293/445 Test #125: cpu_pc_decode_store1 ....................................   Passed    0.01 sec
+        Start 127: cpu_pc_decode_opimm0
+294/445 Test #126: cpu_pc_decode_store2 ....................................   Passed    0.01 sec
+        Start 128: cpu_pc_decode_op0
+295/445 Test #127: cpu_pc_decode_opimm0 ....................................   Passed    0.01 sec
+        Start 129: cpu_pc_decode_opimm1
+296/445 Test #128: cpu_pc_decode_op0 .......................................   Passed    0.01 sec
+        Start 130: cpu_pc_decode_op1
+297/445 Test #129: cpu_pc_decode_opimm1 ....................................   Passed    0.01 sec
+        Start 131: cpu_pc_decode_opimm2
+298/445 Test #130: cpu_pc_decode_op1 .......................................   Passed    0.01 sec
+        Start 132: cpu_pc_decode_op2
+299/445 Test #131: cpu_pc_decode_opimm2 ....................................   Passed    0.01 sec
+        Start 133: cpu_pc_decode_opimm3
+300/445 Test #132: cpu_pc_decode_op2 .......................................   Passed    0.01 sec
+        Start 134: cpu_pc_decode_op3
+301/445 Test #133: cpu_pc_decode_opimm3 ....................................   Passed    0.01 sec
+        Start 135: cpu_pc_decode_opimm4
+302/445 Test #134: cpu_pc_decode_op3 .......................................   Passed    0.01 sec
+        Start 136: cpu_pc_decode_op4
+303/445 Test #135: cpu_pc_decode_opimm4 ....................................   Passed    0.01 sec
+        Start 137: cpu_pc_decode_opimm5
+304/445 Test #136: cpu_pc_decode_op4 .......................................   Passed    0.01 sec
+        Start 138: cpu_pc_decode_op5
+305/445 Test #137: cpu_pc_decode_opimm5 ....................................   Passed    0.01 sec
+        Start 139: cpu_pc_decode_opimm6
+306/445 Test #138: cpu_pc_decode_op5 .......................................   Passed    0.01 sec
+        Start 140: cpu_pc_decode_op6
+307/445 Test #139: cpu_pc_decode_opimm6 ....................................   Passed    0.01 sec
+        Start 141: cpu_pc_decode_opimm7
+308/445 Test #140: cpu_pc_decode_op6 .......................................   Passed    0.01 sec
+        Start 142: cpu_pc_decode_op7
+309/445 Test #141: cpu_pc_decode_opimm7 ....................................   Passed    0.01 sec
+        Start 143: cpu_pc_decode_sub
+310/445 Test #142: cpu_pc_decode_op7 .......................................   Passed    0.01 sec
+        Start 144: cpu_pc_decode_sra
+311/445 Test #143: cpu_pc_decode_sub .......................................   Passed    0.01 sec
+        Start 145: cpu_pc_decode_srai
+312/445 Test #144: cpu_pc_decode_sra .......................................   Passed    0.01 sec
+        Start 146: cpu_pc_decode_illegal0
+313/445 Test #145: cpu_pc_decode_srai ......................................   Passed    0.01 sec
+        Start 147: cpu_pc_decode_illegal1
+314/445 Test #147: cpu_pc_decode_illegal1 ..................................   Passed    0.01 sec
+        Start 148: cpu_pc_decode_illegal2
+315/445 Test #146: cpu_pc_decode_illegal0 ..................................   Passed    0.02 sec
+        Start 149: cpu_pc_decode_illegal3
+316/445 Test #148: cpu_pc_decode_illegal2 ..................................   Passed    0.01 sec
+        Start 150: cpu_pc_decode_illegal4
+317/445 Test #149: cpu_pc_decode_illegal3 ..................................   Passed    0.02 sec
+        Start 151: cpu_pc_decode_illegal5
+318/445 Test #150: cpu_pc_decode_illegal4 ..................................   Passed    0.01 sec
+        Start 152: cpu_pc_decode_illegal6
+319/445 Test #151: cpu_pc_decode_illegal5 ..................................   Passed    0.01 sec
+        Start 153: cpu_pc_decode_illegal7
+320/445 Test #152: cpu_pc_decode_illegal6 ..................................   Passed    0.01 sec
+        Start 154: cpu_pc_decode_illegal8
+321/445 Test #153: cpu_pc_decode_illegal7 ..................................   Passed    0.01 sec
+        Start 155: cpu_pc_decode_illegal9
+322/445 Test #154: cpu_pc_decode_illegal8 ..................................   Passed    0.01 sec
+        Start 156: cpu_pc_decode_illegal10
+323/445 Test #155: cpu_pc_decode_illegal9 ..................................   Passed    0.01 sec
+        Start 157: cpu_pc_decode_illegal11
+324/445 Test #156: cpu_pc_decode_illegal10 .................................   Passed    0.01 sec
+        Start 158: cpu_pc_decode_illegal12
+325/445 Test #398: i2cs_views_test .........................................   Passed    2.12 sec
+        Start 159: cpu_pc_decode_illegal13
+326/445 Test #157: cpu_pc_decode_illegal11 .................................   Passed    0.02 sec
+        Start 160: platform_pc_gate_ut
+327/445 Test #158: cpu_pc_decode_illegal12 .................................   Passed    0.01 sec
+328/445 Test #159: cpu_pc_decode_illegal13 .................................   Passed    0.01 sec
+        Start 161: platform_pc_loop_ut_idle
+        Start 162: platform_pc_loop_ut_reset
+329/445 Test #160: platform_pc_gate_ut .....................................   Passed    0.01 sec
+        Start 163: platform_pc_loop_ut_closing
+330/445 Test #162: platform_pc_loop_ut_reset ...............................   Passed    0.01 sec
+        Start 164: platform_pc_loop_ut_stop
+331/445 Test #161: platform_pc_loop_ut_idle ................................   Passed    0.02 sec
+        Start 165: platform_pc_loop_ut_exit
+332/445 Test #163: platform_pc_loop_ut_closing .............................   Passed    0.01 sec
+        Start 166: platform_pc_loop_ut_fail
+333/445 Test #164: platform_pc_loop_ut_stop ................................   Passed    0.01 sec
+        Start 167: platform_pc_loop_ut_halt
+334/445 Test #165: platform_pc_loop_ut_exit ................................   Passed    0.01 sec
+        Start 168: platform_pc_loop_ut_budget
+335/445 Test #166: platform_pc_loop_ut_fail ................................   Passed    0.02 sec
+        Start 169: platform_pc_loop_ut_hold
+336/445 Test #167: platform_pc_loop_ut_halt ................................   Passed    0.02 sec
+        Start 170: platform_pc_loop_ut_rearm
+337/445 Test #168: platform_pc_loop_ut_budget ..............................   Passed    0.02 sec
+        Start 171: platform_pc_loop_ut_raw_pc
+338/445 Test #169: platform_pc_loop_ut_hold ................................   Passed    0.01 sec
+        Start 172: platform_pc_late_ut_attach
+339/445 Test #170: platform_pc_loop_ut_rearm ...............................   Passed    0.01 sec
+        Start 173: platform_pc_late_ut_target
+340/445 Test #171: platform_pc_loop_ut_raw_pc ..............................   Passed    0.01 sec
+        Start 174: platform_pc_authority_ut_pc4
+341/445 Test #172: platform_pc_late_ut_attach ..............................   Passed    0.01 sec
+        Start 175: platform_pc_authority_ut_misaligned
+342/445 Test #173: platform_pc_late_ut_target ..............................   Passed    0.01 sec
+        Start 176: platform_pc_authority_ut_halted
+343/445 Test #174: platform_pc_authority_ut_pc4 ............................   Passed    0.02 sec
+        Start 177: platform_pc_authority_ut_halt_pc
+344/445 Test #175: platform_pc_authority_ut_misaligned .....................   Passed    0.01 sec
+        Start 178: platform_pc_authority_ut_auipc
+345/445 Test #176: platform_pc_authority_ut_halted .........................   Passed    0.01 sec
+        Start 179: platform_pc_authority_ut_target
+346/445 Test #177: platform_pc_authority_ut_halt_pc ........................   Passed    0.01 sec
+        Start 180: platform_pc_authority_ut_reset
+347/445 Test #178: platform_pc_authority_ut_auipc ..........................   Passed    0.01 sec
+        Start 181: platform_pc_authority_ut_pins
+348/445 Test #179: platform_pc_authority_ut_target .........................   Passed    0.01 sec
+        Start 182: platform_pc_authority_ut_order
+349/445 Test #180: platform_pc_authority_ut_reset ..........................   Passed    0.01 sec
+        Start 183: platform_pc_authority_ut_lock
+350/445 Test #181: platform_pc_authority_ut_pins ...........................   Passed    0.01 sec
+        Start 184: platform_pc_refusal_ut_rtl_attach
+351/445 Test #182: platform_pc_authority_ut_order ..........................   Passed    0.01 sec
+        Start 185: platform_pc_refusal_ut_rtl_endpoint
+352/445 Test #184: platform_pc_refusal_ut_rtl_attach .......................   Passed    0.01 sec
+        Start 186: platform_pc_refusal_ut_rtl_target
+353/445 Test #183: platform_pc_authority_ut_lock ...........................   Passed    0.02 sec
+        Start 187: platform_pc_refusal_ut_shadow_attach
+354/445 Test #185: platform_pc_refusal_ut_rtl_endpoint .....................   Passed    0.01 sec
+        Start 188: platform_pc_refusal_ut_shadow_endpoint
+355/445 Test #186: platform_pc_refusal_ut_rtl_target .......................   Passed    0.01 sec
+        Start 189: platform_pc_refusal_ut_shadow_target
+356/445 Test #187: platform_pc_refusal_ut_shadow_attach ....................   Passed    0.01 sec
+        Start 190: platform_pc_session_ut_model
+357/445 Test #188: platform_pc_refusal_ut_shadow_endpoint ..................   Passed    0.01 sec
+        Start 191: platform_pc_session_ut_rtl
+358/445 Test #189: platform_pc_refusal_ut_shadow_target ....................   Passed    0.01 sec
+        Start 192: platform_pc_session_ut_shadow
+359/445 Test #190: platform_pc_session_ut_model ............................   Passed    0.01 sec
+        Start 193: platform_pc_fetch_raw_ut
+360/445 Test #191: platform_pc_session_ut_rtl ..............................   Passed    0.01 sec
+        Start 194: platform_pc_shadow_ut_reset
+361/445 Test #192: platform_pc_session_ut_shadow ...........................   Passed    0.01 sec
+        Start 195: platform_pc_shadow_ut_halt_reset
+362/445 Test #193: platform_pc_fetch_raw_ut ................................   Passed    0.01 sec
+        Start 196: platform_pc_shadow_ut_pc4
+363/445 Test #195: platform_pc_shadow_ut_halt_reset ........................   Passed    0.01 sec
+        Start 197: platform_pc_shadow_ut_misaligned
+364/445 Test #194: platform_pc_shadow_ut_reset .............................   Passed    0.02 sec
+        Start 198: platform_pc_shadow_ut_closing
+365/445 Test #196: platform_pc_shadow_ut_pc4 ...............................   Passed    0.01 sec
+        Start 199: platform_pc_shadow_ut_halted
+366/445 Test #197: platform_pc_shadow_ut_misaligned ........................   Passed    0.01 sec
+        Start 200: platform_pc_shadow_ut_halt_pc
+367/445 Test #198: platform_pc_shadow_ut_closing ...........................   Passed    0.01 sec
+        Start 201: platform_pc_shadow_ut_exit
+368/445 Test #199: platform_pc_shadow_ut_halted ............................   Passed    0.01 sec
+        Start 202: platform_pc_shadow_ut_fail
+369/445 Test #200: platform_pc_shadow_ut_halt_pc ...........................   Passed    0.01 sec
+        Start 203: platform_pc_shadow_ut_budget
+370/445 Test #201: platform_pc_shadow_ut_exit ..............................   Passed    0.01 sec
+        Start 204: platform_pc_shadow_ut_branch
+371/445 Test #202: platform_pc_shadow_ut_fail ..............................   Passed    0.01 sec
+        Start 205: platform_pc_shadow_ut_jalr_bit
+372/445 Test #203: platform_pc_shadow_ut_budget ............................   Passed    0.01 sec
+        Start 206: platform_pc_shadow_ut_no_misaligned
+373/445 Test #204: platform_pc_shadow_ut_branch ............................   Passed    0.01 sec
+        Start 207: platform_pc_shadow_ut_unconditional_branch
+374/445 Test #205: platform_pc_shadow_ut_jalr_bit ..........................   Passed    0.01 sec
+        Start 208: platform_pc_shadow_ut_stop
+375/445 Test #206: platform_pc_shadow_ut_no_misaligned .....................   Passed    0.01 sec
+        Start 209: platform_pc_shadow_ut_missing
+376/445 Test #207: platform_pc_shadow_ut_unconditional_branch ..............   Passed    0.01 sec
+        Start 210: platform_pc_shadow_ut_access
+377/445 Test #208: platform_pc_shadow_ut_stop ..............................   Passed    0.01 sec
+        Start 263: platform_pc_gate_lt
+378/445 Test #209: platform_pc_shadow_ut_missing ...........................   Passed    0.01 sec
+        Start 264: platform_pc_loop_lt_idle
+379/445 Test #210: platform_pc_shadow_ut_access ............................   Passed    0.01 sec
+        Start 265: platform_pc_loop_lt_reset
+380/445 Test #263: platform_pc_gate_lt .....................................   Passed    0.01 sec
+        Start 266: platform_pc_loop_lt_closing
+381/445 Test #264: platform_pc_loop_lt_idle ................................   Passed    0.01 sec
+382/445 Test #265: platform_pc_loop_lt_reset ...............................   Passed    0.01 sec
+        Start 267: platform_pc_loop_lt_stop
+        Start 268: platform_pc_loop_lt_exit
+383/445 Test #266: platform_pc_loop_lt_closing .............................   Passed    0.01 sec
+        Start 269: platform_pc_loop_lt_fail
+384/445 Test #267: platform_pc_loop_lt_stop ................................   Passed    0.01 sec
+        Start 270: platform_pc_loop_lt_halt
+385/445 Test #268: platform_pc_loop_lt_exit ................................   Passed    0.02 sec
+        Start 271: platform_pc_loop_lt_budget
+386/445 Test #269: platform_pc_loop_lt_fail ................................   Passed    0.01 sec
+        Start 272: platform_pc_loop_lt_hold
+387/445 Test #270: platform_pc_loop_lt_halt ................................   Passed    0.01 sec
+        Start 273: platform_pc_loop_lt_rearm
+388/445 Test #271: platform_pc_loop_lt_budget ..............................   Passed    0.01 sec
+        Start 274: platform_pc_loop_lt_raw_pc
+389/445 Test #272: platform_pc_loop_lt_hold ................................   Passed    0.01 sec
+        Start 275: platform_pc_late_lt_attach
+390/445 Test #273: platform_pc_loop_lt_rearm ...............................   Passed    0.01 sec
+        Start 276: platform_pc_late_lt_target
+391/445 Test #275: platform_pc_late_lt_attach ..............................   Passed    0.01 sec
+        Start 277: platform_pc_authority_lt_pc4
+392/445 Test #274: platform_pc_loop_lt_raw_pc ..............................   Passed    0.01 sec
+        Start 278: platform_pc_authority_lt_misaligned
+393/445 Test #276: platform_pc_late_lt_target ..............................   Passed    0.01 sec
+        Start 279: platform_pc_authority_lt_halted
+394/445 Test #277: platform_pc_authority_lt_pc4 ............................   Passed    0.01 sec
+        Start 280: platform_pc_authority_lt_halt_pc
+395/445 Test #278: platform_pc_authority_lt_misaligned .....................   Passed    0.01 sec
+        Start 281: platform_pc_authority_lt_auipc
+396/445 Test #279: platform_pc_authority_lt_halted .........................   Passed    0.01 sec
+        Start 282: platform_pc_authority_lt_target
+397/445 Test #280: platform_pc_authority_lt_halt_pc ........................   Passed    0.01 sec
+        Start 283: platform_pc_authority_lt_reset
+398/445 Test #281: platform_pc_authority_lt_auipc ..........................   Passed    0.01 sec
+399/445 Test #282: platform_pc_authority_lt_target .........................   Passed    0.01 sec
+        Start 284: platform_pc_authority_lt_pins
+        Start 285: platform_pc_authority_lt_order
+400/445 Test #283: platform_pc_authority_lt_reset ..........................   Passed    0.01 sec
+        Start 286: platform_pc_authority_lt_lock
+401/445 Test #284: platform_pc_authority_lt_pins ...........................   Passed    0.01 sec
+        Start 287: platform_pc_refusal_lt_rtl_attach
+402/445 Test #285: platform_pc_authority_lt_order ..........................   Passed    0.02 sec
+        Start 288: platform_pc_refusal_lt_rtl_endpoint
+403/445 Test #286: platform_pc_authority_lt_lock ...........................   Passed    0.02 sec
+        Start 289: platform_pc_refusal_lt_rtl_target
+404/445 Test #287: platform_pc_refusal_lt_rtl_attach .......................   Passed    0.01 sec
+        Start 290: platform_pc_refusal_lt_shadow_attach
+405/445 Test #288: platform_pc_refusal_lt_rtl_endpoint .....................   Passed    0.01 sec
+        Start 291: platform_pc_refusal_lt_shadow_endpoint
+406/445 Test #289: platform_pc_refusal_lt_rtl_target .......................   Passed    0.01 sec
+        Start 292: platform_pc_refusal_lt_shadow_target
+407/445 Test #290: platform_pc_refusal_lt_shadow_attach ....................   Passed    0.01 sec
+        Start 293: platform_pc_session_lt_model
+408/445 Test #291: platform_pc_refusal_lt_shadow_endpoint ..................   Passed    0.01 sec
+        Start 294: platform_pc_session_lt_rtl
+409/445 Test #292: platform_pc_refusal_lt_shadow_target ....................   Passed    0.01 sec
+        Start 295: platform_pc_session_lt_shadow
+410/445 Test #293: platform_pc_session_lt_model ............................   Passed    0.01 sec
+        Start 296: platform_pc_fetch_raw_lt
+411/445 Test #294: platform_pc_session_lt_rtl ..............................   Passed    0.01 sec
+        Start 297: platform_pc_shadow_lt_reset
+412/445 Test #295: platform_pc_session_lt_shadow ...........................   Passed    0.01 sec
+413/445 Test #296: platform_pc_fetch_raw_lt ................................   Passed    0.01 sec
+        Start 298: platform_pc_shadow_lt_halt_reset
+        Start 299: platform_pc_shadow_lt_pc4
+414/445 Test #297: platform_pc_shadow_lt_reset .............................   Passed    0.01 sec
+415/445 Test #298: platform_pc_shadow_lt_halt_reset ........................   Passed    0.01 sec
+        Start 300: platform_pc_shadow_lt_misaligned
+        Start 301: platform_pc_shadow_lt_closing
+416/445 Test #299: platform_pc_shadow_lt_pc4 ...............................   Passed    0.01 sec
+        Start 302: platform_pc_shadow_lt_halted
+417/445 Test #300: platform_pc_shadow_lt_misaligned ........................   Passed    0.01 sec
+418/445 Test #301: platform_pc_shadow_lt_closing ...........................   Passed    0.01 sec
+        Start 303: platform_pc_shadow_lt_halt_pc
+        Start 304: platform_pc_shadow_lt_exit
+419/445 Test #302: platform_pc_shadow_lt_halted ............................   Passed    0.01 sec
+        Start 305: platform_pc_shadow_lt_fail
+420/445 Test #303: platform_pc_shadow_lt_halt_pc ...........................   Passed    0.01 sec
+        Start 306: platform_pc_shadow_lt_budget
+421/445 Test #304: platform_pc_shadow_lt_exit ..............................   Passed    0.01 sec
+        Start 307: platform_pc_shadow_lt_branch
+422/445 Test #305: platform_pc_shadow_lt_fail ..............................   Passed    0.01 sec
+        Start 308: platform_pc_shadow_lt_jalr_bit
+423/445 Test #306: platform_pc_shadow_lt_budget ............................   Passed    0.01 sec
+        Start 309: platform_pc_shadow_lt_no_misaligned
+424/445 Test #307: platform_pc_shadow_lt_branch ............................   Passed    0.01 sec
+        Start 310: platform_pc_shadow_lt_unconditional_branch
+425/445 Test #308: platform_pc_shadow_lt_jalr_bit ..........................   Passed    0.01 sec
+        Start 311: platform_pc_shadow_lt_stop
+426/445 Test #309: platform_pc_shadow_lt_no_misaligned .....................   Passed    0.01 sec
+        Start 312: platform_pc_shadow_lt_missing
+427/445 Test #310: platform_pc_shadow_lt_unconditional_branch ..............   Passed    0.01 sec
+428/445 Test #311: platform_pc_shadow_lt_stop ..............................   Passed    0.01 sec
+        Start 313: platform_pc_shadow_lt_access
+        Start 366: rtl_pc_unit
+429/445 Test #312: platform_pc_shadow_lt_missing ...........................   Passed    0.01 sec
+        Start 367: rtl_regfile
+430/445 Test #313: platform_pc_shadow_lt_access ............................   Passed    0.02 sec
+        Start 370: rtl_decoder
+431/445 Test #370: rtl_decoder .............................................   Passed    0.15 sec
+        Start 371: rtl_lsu
+432/445 Test #371: rtl_lsu .................................................   Passed    0.13 sec
+        Start 373: ip_answer_check_test
+433/445 Test #373: ip_answer_check_test ....................................   Passed    0.01 sec
+        Start 400: spis_core_engine_test
+434/445 Test #366: rtl_pc_unit .............................................   Passed    0.91 sec
+        Start 401: spis_views_test
+435/445 Test #367: rtl_regfile .............................................   Passed    0.92 sec
+        Start 402: spis_datasheet_test
+436/445 Test #402: spis_datasheet_test .....................................   Passed    0.01 sec
+        Start 405: spi_boot_host_test
+437/445 Test #405: spi_boot_host_test ......................................   Passed    0.05 sec
+        Start 440: fw_week1_split
+438/445 Test #401: spis_views_test .........................................   Passed    0.53 sec
+439/445 Test #406: rtl_wrapper_generator ...................................   Passed    6.56 sec
+440/445 Test  #30: platform_ctest_inventory ................................   Passed    7.22 sec
+441/445 Test #439: fw_demos ................................................   Passed    8.08 sec
+442/445 Test #400: spis_core_engine_test ...................................   Passed    3.00 sec
+443/445 Test #438: vp_demo_board ...........................................   Passed   11.68 sec
+444/445 Test  #29: platform_build_hooks ....................................   Passed   31.84 sec
+445/445 Test #440: fw_week1_split ..........................................   Passed   79.06 sec
+
+100% tests passed out of 445
+
+Label Time Summary:
+build-hooks               =  39.06 sec*proc (2 tests)
+cpu-debug                 =   0.72 sec*proc (1 test)
+fw                        =  87.14 sec*proc (2 tests)
+host-paths                =   0.90 sec*proc (2 tests)
+platform-debug-session    =   0.61 sec*proc (43 tests)
+platform-decoder          =   0.13 sec*proc (11 tests)
+platform-ip               =   0.16 sec*proc (15 tests)
+platform-memory           =   0.26 sec*proc (20 tests)
+platform-simctl           =   0.22 sec*proc (18 tests)
+rtl-core-blocks           =   4.69 sec*proc (6 tests)
+spec                      =   0.19 sec*proc (1 test)
+vp                        =  11.68 sec*proc (1 test)
+wrapper                   =   0.34 sec*proc (28 tests)
+
+Total Test time (real) =  84.85 sec
